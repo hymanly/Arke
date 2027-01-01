@@ -395,6 +395,9 @@ menu_entries! {
         entry("rename", Icon::Rename, &["menu.rename"]).core() => {
             C::Rename => row("rename").id("rename").verbs(&["rename"]),
         }
+        entry("srename", Icon::Rename, &["menu.srename"]) => {
+            C::Srename => plain().keyed("srename"),
+        }
         entry("delete", Icon::Trash, &["menu.delete"]).core() => {
             C::Delete => row("delete").id("delete").verbs(&["delete"]).takes_away(),
         }

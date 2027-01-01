@@ -33,6 +33,7 @@ mod batch_names;
 mod clipboard;
 mod create;
 mod rename;
+pub(crate) mod srename;
 mod taken_name;
 mod undo;
 
@@ -60,6 +61,8 @@ actions!(
         DeleteFiles,
         DeletePermanently,
         RenameFile,
+        /// Shift+F2: the advanced rename dialog, with rules and a live preview.
+        SrenameFiles,
         /// Tab in the rename box: commits and renames the next item.
         RenameNext,
         /// Shift+Tab in the rename box: commits and renames the previous item.
@@ -199,6 +202,16 @@ impl OpFollowUp {
             .first()
             .and_then(|p| p.file_name())
             .map(|n| (n.to_string_lossy().into_owned(), paths.len()));
+    }
+
+    /// Follow-up for the advanced rename dialog: the folder it was opened in, and the rows to
+    /// select once the watcher shows their new names.
+    pub(super) fn srename(dest: Option<PathBuf>, select: Vec<Arc<str>>) -> Self {
+        Self {
+            dest,
+            select,
+            ..Self::default()
+        }
     }
 
     /// Follow-up for the permanent half of a delete split by [`Explorer::ask_no_recycle_bin`]:

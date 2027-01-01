@@ -835,6 +835,7 @@ impl Explorer {
                 C::OpenInNewTab,
             ));
         }
+        entries.push(item(t!("menu.srename"), KEYED, C::Srename));
         if single && *is_dir {
             entries.push(MenuEntry::Separator);
             if new_in {

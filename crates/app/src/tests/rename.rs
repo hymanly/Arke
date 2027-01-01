@@ -1117,3 +1117,365 @@ fn a_refused_rename_leaves_a_box_the_user_went_on_to(cx: &mut TestAppContext) {
         assert_eq!(renaming.input.read(cx).text(), "a.txt");
     });
 }
+
+/// Shift+F2 opens the advanced rename dialog: typing a template previews every selected item
+/// live, and Enter sends the whole plan as one rename.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_previews_and_renames_selected_items(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(
+        dir_path,
+        vec![file("a.txt", 1), file("b.txt", 1), file("c.txt", 1)],
+    );
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    cx.simulate_keystrokes("ctrl-a shift-f2");
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the advanced rename dialog");
+        assert_eq!(dialog.plan.candidates.len(), 3);
+        assert_eq!(dialog.plan.candidates[0].new_name, "a.txt");
+    });
+    cx.simulate_input("photo_{num}");
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("still open");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(names, ["photo_1.txt", "photo_2.txt", "photo_3.txt"]);
+        assert!(dialog.plan.can_apply());
+    });
+    cx.simulate_keystrokes("enter");
+    wait_shell_in(cx, "the advanced rename ran", || !shell.ops().is_empty());
+    assert_eq!(
+        shell.ops(),
+        [FileOp::RenameMany {
+            items: vec![
+                (dir_path.join("a.txt"), "photo_1.txt".into()),
+                (dir_path.join("b.txt"), "photo_2.txt".into()),
+                (dir_path.join("c.txt"), "photo_3.txt".into()),
+            ],
+        }]
+    );
+    wait_until(cx, &view, "renamed", |v| {
+        selected_names(v) == ["photo_1.txt", "photo_2.txt", "photo_3.txt"]
+            && v.srename.is_none()
+    });
+}
+
+/// A conflict policy that blocks stops Enter from applying; Esc closes the dialog without
+/// renaming anything.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_blocks_conflicts_and_escape_closes(cx: &mut TestAppContext) {
+    use gpui::Modifiers;
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(
+        dir_path,
+        vec![file("a.txt", 1), file("b.txt", 1), file("keep.txt", 1)],
+    );
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    cx.simulate_keystrokes("down shift-down shift-f2");
+    cx.run_until_parked();
+    cx.simulate_input("keep");
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        assert_eq!(dialog.plan.candidates.len(), 2);
+        assert!(dialog.plan.can_apply(), "auto-numbering finds free names");
+    });
+    let at = cx
+        .debug_bounds("srename-conflict-block")
+        .expect("the block choice");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("still open");
+        assert!(!dialog.plan.can_apply());
+        assert!(
+            dialog
+                .plan
+                .candidates
+                .iter()
+                .all(|c| c.status == crate::explorer::ops::srename::CandidateStatus::Conflict)
+        );
+    });
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    assert!(
+        view.update(cx, |v, _| v.srename.is_some()),
+        "a blocked plan does not close the dialog"
+    );
+    assert!(shell.ops().is_empty(), "nothing renamed while blocked");
+    cx.simulate_keystrokes("escape");
+    cx.run_until_parked();
+    assert!(
+        view.update(cx, |v, _| v.srename.is_none()),
+        "escape closes the dialog"
+    );
+    assert!(shell.ops().is_empty(), "nothing renamed after cancel");
+}
+
+/// The item menu carries "Advanced rename" and picks it to open the dialog.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_is_in_the_item_menu(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(dir_path, vec![file("a.txt", 1)]);
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    right_click(&view, cx, Some(0));
+    let has = view.update(cx, |v, _| {
+        v.context_menu.open.as_ref().is_some_and(|menu| {
+            menu.entries.iter().any(|entry| {
+                matches!(
+                    entry,
+                    crate::explorer::MenuEntryForTest::Item(row)
+                        if row.command == crate::explorer::MenuCommand::Srename
+                )
+            })
+        })
+    });
+    assert!(has, "the item menu has Advanced rename");
+    cx.update(|window, cx| {
+        view.update(cx, |v, cx| {
+            v.run_menu_command(crate::explorer::MenuCommand::Srename, window, cx);
+        });
+    });
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the advanced rename dialog");
+        assert_eq!(dialog.plan.candidates.len(), 1);
+    });
+}
+
+/// Presets fill the controls and preview live; number styles change how `{num}` is written.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_presets_and_number_styles(cx: &mut TestAppContext) {
+    use gpui::Modifiers;
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(dir_path, vec![file("a.txt", 1), file("b.txt", 1)]);
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    cx.simulate_keystrokes("ctrl-a shift-f2");
+    cx.run_until_parked();
+    let at = cx
+        .debug_bounds("srename-preset-1")
+        .expect("the name-with-number preset");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(names, ["a_01.txt", "b_02.txt"]);
+    });
+    let at = cx
+        .debug_bounds("srename-style-1")
+        .expect("the upper-alpha number style");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(names, ["a_A.txt", "b_B.txt"]);
+    });
+    let at = cx
+        .debug_bounds("srename-style-3")
+        .expect("the roman number style");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(names, ["a_I.txt", "b_II.txt"]);
+    });
+}
+
+/// Saving keeps the current rules in the dialog and in settings; deleting removes both.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_saves_and_deletes_presets(cx: &mut TestAppContext) {
+    use gpui::Modifiers;
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(dir_path, vec![file("a.txt", 1)]);
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    cx.simulate_keystrokes("ctrl-a shift-f2");
+    cx.run_until_parked();
+    cx.simulate_input("doc_{num}");
+    cx.run_until_parked();
+    let at = cx
+        .debug_bounds("srename-preset-name")
+        .expect("the preset name field");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    cx.simulate_input("mine");
+    cx.run_until_parked();
+    let at = cx
+        .debug_bounds("srename-save-preset")
+        .expect("the save preset button");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        assert_eq!(dialog.presets.len(), 1);
+        assert_eq!(dialog.presets[0].name, "mine");
+        assert_eq!(
+            dialog.presets[0].rules.mode,
+            crate::explorer::ops::srename::RuleMode::Template("doc_{num}".to_owned())
+        );
+    });
+    assert_eq!(settings(cx).srename_presets.len(), 1);
+    assert_eq!(settings(cx).srename_presets[0].name, "mine");
+
+    let at = cx
+        .debug_bounds("srename-preset-del-0")
+        .expect("the delete preset button");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        assert!(dialog.presets.is_empty());
+    });
+    assert!(settings(cx).srename_presets.is_empty());
+}
+
+/// Insert mode adds text after a keyword (no regex); regex mode replaces with captures.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn advanced_rename_insert_and_regex_modes(cx: &mut TestAppContext) {
+    use gpui::{Focusable as _, Modifiers};
+    let fs = FakeFs::new();
+    let dir_path = Path::new(r"C:\s");
+    fs.insert_dir(
+        dir_path,
+        vec![
+            file("城关镇2024年报告.txt", 1),
+            file("李家湾乡2024年报告.txt", 1),
+        ],
+    );
+    let shell = Arc::new(FakeShell::default());
+    apply_to_fake_fs(&fs, &shell);
+    let (view, cx) = setup(cx, Arc::clone(&fs), Arc::clone(&shell), r"C:\s");
+    wait_until(cx, &view, "load", loaded(r"C:\s"));
+    wait_watcher(&fs, dir_path);
+
+    cx.simulate_keystrokes("ctrl-a shift-f2");
+    cx.run_until_parked();
+    let at = cx.debug_bounds("srename-mode-2").expect("the insert mode");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        view.update(cx, |v, cx| {
+            let dialog = v.srename.as_ref().expect("the dialog");
+            let handle = dialog.insert_keywords.focus_handle(cx);
+            window.focus(&handle, cx);
+        });
+    });
+    cx.simulate_input("镇 乡");
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        view.update(cx, |v, cx| {
+            let dialog = v.srename.as_ref().expect("the dialog");
+            let handle = dialog.insert_text.focus_handle(cx);
+            window.focus(&handle, cx);
+        });
+    });
+    cx.simulate_input("（汇总）");
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(
+            names,
+            ["城关镇（汇总）2024年报告.txt", "李家湾乡（汇总）2024年报告.txt"]
+        );
+    });
+
+    let at = cx.debug_bounds("srename-mode-3").expect("the regex mode");
+    cx.simulate_click(at.center(), Modifiers::none());
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        view.update(cx, |v, cx| {
+            let dialog = v.srename.as_ref().expect("the dialog");
+            let handle = dialog.regex_pattern.focus_handle(cx);
+            window.focus(&handle, cx);
+        });
+    });
+    cx.simulate_input(r"(\d+)");
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        view.update(cx, |v, cx| {
+            let dialog = v.srename.as_ref().expect("the dialog");
+            let handle = dialog.regex_replace.focus_handle(cx);
+            window.focus(&handle, cx);
+        });
+    });
+    cx.simulate_input("[$1]");
+    cx.run_until_parked();
+    view.update(cx, |v, _| {
+        let dialog = v.srename.as_ref().expect("the dialog");
+        let names: Vec<&str> = dialog
+            .plan
+            .candidates
+            .iter()
+            .map(|c| c.new_name.as_str())
+            .collect();
+        assert_eq!(
+            names,
+            ["城关镇[2024]年报告.txt", "李家湾乡[2024]年报告.txt"]
+        );
+    });
+}
