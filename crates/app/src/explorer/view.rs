@@ -206,6 +206,7 @@ impl Explorer {
             self.render_context_menu(cx),
             self.preview
                 .update(cx, |p, cx| p.render_quick_look(window, cx)),
+            self.render_srename(window, cx),
             self.render_confirm(window, cx),
             self.render_conflicts(window, cx),
         ]
@@ -448,6 +449,7 @@ impl Explorer {
             .on_action(cx.listener(Self::unless_asking(Self::undo_file_op)))
             .on_action(cx.listener(Self::unless_asking(Self::redo_file_op)))
             .on_action(cx.listener(Self::unless_asking(Self::rename_file)))
+            .on_action(cx.listener(Self::unless_asking(Self::srename_files)))
             .on_action(cx.listener(Self::unless_asking(Self::rename_next)))
             .on_action(cx.listener(Self::unless_asking(Self::rename_prev)))
             .on_action(cx.listener(Self::unless_asking(Self::new_folder)))

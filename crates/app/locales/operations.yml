@@ -6662,3 +6662,1029 @@ error.menu_command_failed:
   uk: 'Команду не виконано: %{error}'
   sk: 'Príkaz sa nevykonal: %{error}'
   cs: 'Příkaz se neprovedl: %{error}'
+srename.title:
+  en: Advanced rename
+  zh-TW: 進階重新命名
+  zh-CN: 高级重命名
+  de: Erweitertes Umbenennen
+  es: Cambio de nombre avanzado
+  pt-BR: Renomeação avançada
+  ja: 高度な名前の変更
+  ru: Расширенное переименование
+  fr: Renommage avancé
+  ko: 고급 이름 바꾸기
+  th: เปลี่ยนชื่อขั้นสูง
+  vi: Đổi tên nâng cao
+  it: Rinomina avanzata
+  pl: Zaawansowana zmiana nazwy
+  uk: Розширене перейменування
+  sk: Rozšírené premenovanie
+  cs: Rozšířené přejmenování
+srename.mode_template:
+  en: Template
+  zh-TW: 範本
+  zh-CN: 模板
+  de: Vorlage
+  es: Plantilla
+  pt-BR: Modelo
+  ja: テンプレート
+  ru: Шаблон
+  fr: Modèle
+  ko: 템플릿
+  th: เทมเพลต
+  vi: Mẫu
+  it: Modello
+  pl: Szablon
+  uk: Шаблон
+  sk: Šablóna
+  cs: Šablona
+srename.mode_replace:
+  en: Find & Replace
+  zh-TW: 尋找與取代
+  zh-CN: 查找与替换
+  de: Suchen & Ersetzen
+  es: Buscar y reemplazar
+  pt-BR: Localizar e substituir
+  ja: 検索と置換
+  ru: Найти и заменить
+  fr: Rechercher et remplacer
+  ko: 찾기 및 바꾸기
+  th: ค้นหาและแทนที่
+  vi: Tìm và thay thế
+  it: Trova e sostituisci
+  pl: Znajdź i zamień
+  uk: Знайти й замінити
+  sk: Nájsť a nahradiť
+  cs: Najít a nahradit
+srename.find:
+  en: Find
+  zh-TW: 尋找
+  zh-CN: 查找
+  de: Suchen
+  es: Buscar
+  pt-BR: Localizar
+  ja: 検索
+  ru: Найти
+  fr: Rechercher
+  ko: 찾기
+  th: ค้นหา
+  vi: Tìm
+  it: Trova
+  pl: Znajdź
+  uk: Знайти
+  sk: Nájsť
+  cs: Najít
+srename.replace:
+  en: Replace with
+  zh-TW: 取代為
+  zh-CN: 替换为
+  de: Ersetzen durch
+  es: Reemplazar por
+  pt-BR: Substituir por
+  ja: 置換後
+  ru: Заменить на
+  fr: Remplacer par
+  ko: 바꿀 내용
+  th: แทนที่ด้วย
+  vi: Thay bằng
+  it: Sostituisci con
+  pl: Zamień na
+  uk: Замінити на
+  sk: Nahradiť čím
+  cs: Nahradit čím
+srename.include_extension:
+  en: Include extension
+  zh-TW: 包含副檔名
+  zh-CN: 包含扩展名
+  de: Erweiterung einschließen
+  es: Incluir extensión
+  pt-BR: Incluir extensão
+  ja: 拡張子を含める
+  ru: Включая расширение
+  fr: "Inclure l’extension"
+  ko: 확장자 포함
+  th: รวมนามสกุลไฟล์
+  vi: Gồm phần mở rộng
+  it: Includi estensione
+  pl: Uwzględnij rozszerzenie
+  uk: Включно з розширенням
+  sk: Vrátane prípony
+  cs: Včetně přípony
+srename.hide_unchanged:
+  en: Hide unchanged
+  zh-TW: 隱藏未變更
+  zh-CN: 隐藏未更改
+  de: Unveränderte ausblenden
+  es: Ocultar sin cambios
+  pt-BR: Ocultar inalterados
+  ja: 変更なしを隠す
+  ru: Скрыть без изменений
+  fr: Masquer les inchangés
+  ko: 변경되지 않은 항목 숨기기
+  th: ซ่อนรายการที่ไม่เปลี่ยนแปลง
+  vi: Ẩn mục không đổi
+  it: Nascondi invariati
+  pl: Ukryj niezmienione
+  uk: Приховати без змін
+  sk: Skryť nezmenené
+  cs: Skrýt nezměněné
+srename.match_case:
+  en: Match case
+  zh-TW: 大小寫相符
+  zh-CN: 区分大小写
+  de: Groß-/Kleinschreibung beachten
+  es: Coincidir mayúsculas
+  pt-BR: Diferenciar maiúsculas
+  ja: 大文字と小文字を区別
+  ru: Учитывать регистр
+  fr: Respecter la casse
+  ko: 대/소문자 구분
+  th: ตรงตามตัวพิมพ์เล็กใหญ่
+  vi: Phân biệt hoa thường
+  it: Distingui maiuscole
+  pl: Uwzględnij wielkość liter
+  uk: Враховувати регістр
+  sk: Rozlišovať veľkosť písmen
+  cs: Rozlišovat velikost písmen
+srename.case:
+  en: Case
+  zh-TW: 大小寫
+  zh-CN: 大小写
+  de: Schreibweise
+  es: Mayúsculas
+  pt-BR: Caixa
+  ja: 大文字と小文字
+  ru: Регистр
+  fr: Casse
+  ko: 대소문자
+  th: ตัวพิมพ์
+  vi: Chữ hoa/thường
+  it: Maiuscole
+  pl: Wielkość liter
+  uk: Регістр
+  sk: Veľkosť písmen
+  cs: Velikost písmen
+srename.case_keep:
+  en: Keep
+  zh-TW: 保留
+  zh-CN: 保持
+  de: Behalten
+  es: Mantener
+  pt-BR: Manter
+  ja: そのまま
+  ru: Оставить
+  fr: Conserver
+  ko: 유지
+  th: คงไว้
+  vi: Giữ nguyên
+  it: Mantieni
+  pl: Zachowaj
+  uk: Залишити
+  sk: Ponechať
+  cs: Ponechat
+srename.case_upper:
+  en: UPPER
+  zh-TW: 大寫
+  zh-CN: 大写
+  de: GROSS
+  es: MAYÚS
+  pt-BR: MAIÚS
+  ja: 大文字
+  ru: ВЕРХНИЙ
+  fr: MAJUSCULES
+  ko: 대문자
+  th: ตัวพิมพ์ใหญ่
+  vi: HOA
+  it: MAIUSCOLO
+  pl: WIELKIE
+  uk: ВЕЛИКІ
+  sk: VEĽKÉ
+  cs: VELKÁ
+srename.case_lower:
+  en: lower
+  zh-TW: 小寫
+  zh-CN: 小写
+  de: klein
+  es: minús
+  pt-BR: minús
+  ja: 小文字
+  ru: нижний
+  fr: minuscules
+  ko: 소문자
+  th: ตัวพิมพ์เล็ก
+  vi: thường
+  it: minuscolo
+  pl: małe
+  uk: малі
+  sk: malé
+  cs: malá
+srename.case_title:
+  en: Title
+  zh-TW: 標題
+  zh-CN: 标题
+  de: Titel
+  es: Título
+  pt-BR: Título
+  ja: タイトル
+  ru: Заголовок
+  fr: Titre
+  ko: 제목
+  th: หัวเรื่อง
+  vi: Tiêu đề
+  it: Titolo
+  pl: Tytuł
+  uk: Заголовок
+  sk: Názov
+  cs: Název
+srename.case_sentence:
+  en: Sentence
+  zh-TW: 句首大寫
+  zh-CN: 句首大写
+  de: Satz
+  es: Oración
+  pt-BR: Frase
+  ja: 文頭
+  ru: Предложение
+  fr: Phrase
+  ko: 문장
+  th: ประโยค
+  vi: Câu
+  it: Frase
+  pl: Zdanie
+  uk: Речення
+  sk: Veta
+  cs: Věta
+srename.case_toggle:
+  en: Toggle
+  zh-TW: 反轉
+  zh-CN: 反转
+  de: Umkehren
+  es: Invertir
+  pt-BR: Inverter
+  ja: 反転
+  ru: Инвертировать
+  fr: Inverser
+  ko: 반전
+  th: สลับ
+  vi: Đảo
+  it: Inverti
+  pl: Odwróć
+  uk: Інвертувати
+  sk: Invertovať
+  cs: Invertovat
+srename.numbering:
+  en: Numbering
+  zh-TW: 編號
+  zh-CN: 编号
+  de: Nummerierung
+  es: Numeración
+  pt-BR: Numeração
+  ja: 連番
+  ru: Нумерация
+  fr: Numérotation
+  ko: 번호 매기기
+  th: การกำหนดเลข
+  vi: Đánh số
+  it: Numerazione
+  pl: Numeracja
+  uk: Нумерація
+  sk: Číslovanie
+  cs: Číslování
+srename.start:
+  en: Start
+  zh-TW: 起始
+  zh-CN: 起始
+  de: Start
+  es: Inicio
+  pt-BR: Início
+  ja: 開始
+  ru: Начало
+  fr: Début
+  ko: 시작
+  th: เริ่ม
+  vi: Bắt đầu
+  it: Inizio
+  pl: Początek
+  uk: Початок
+  sk: Začiatok
+  cs: Začátek
+srename.step:
+  en: Step
+  zh-TW: 間隔
+  zh-CN: 步长
+  de: Schritt
+  es: Paso
+  pt-BR: Passo
+  ja: 間隔
+  ru: Шаг
+  fr: Pas
+  ko: 간격
+  th: ก้าว
+  vi: Bước
+  it: Passo
+  pl: Krok
+  uk: Крок
+  sk: Krok
+  cs: Krok
+srename.padding:
+  en: Digits
+  zh-TW: 位數
+  zh-CN: 位数
+  de: Stellen
+  es: Dígitos
+  pt-BR: Dígitos
+  ja: 桁数
+  ru: Разряды
+  fr: Chiffres
+  ko: 자릿수
+  th: จำนวนหลัก
+  vi: Số chữ số
+  it: Cifre
+  pl: Cyfry
+  uk: Розряди
+  sk: Číslice
+  cs: Číslice
+srename.scope:
+  en: Counting
+  zh-TW: 計數範圍
+  zh-CN: 计数范围
+  de: Zählbereich
+  es: Ámbito
+  pt-BR: Contagem
+  ja: カウント範囲
+  ru: Область счёта
+  fr: Périmètre
+  ko: 범위
+  th: ขอบเขตการนับ
+  vi: Phạm vi
+  it: Ambito
+  pl: Zakres
+  uk: Область
+  sk: Rozsah
+  cs: Rozsah
+srename.scope_all:
+  en: All
+  zh-TW: 全部
+  zh-CN: 全部
+  de: Alle
+  es: Todos
+  pt-BR: Todos
+  ja: すべて
+  ru: Все
+  fr: Tous
+  ko: 전체
+  th: ทั้งหมด
+  vi: Tất cả
+  it: Tutti
+  pl: Wszystkie
+  uk: Усі
+  sk: Všetky
+  cs: Vše
+srename.scope_ext:
+  en: Per extension
+  zh-TW: 依副檔名
+  zh-CN: 按扩展名
+  de: Pro Endung
+  es: Por extensión
+  pt-BR: Por extensão
+  ja: 拡張子ごと
+  ru: По расширению
+  fr: Par extension
+  ko: 확장자별
+  th: ตามนามสกุล
+  vi: Theo phần mở rộng
+  it: Per estensione
+  pl: Według rozszerzenia
+  uk: За розширенням
+  sk: Podľa prípony
+  cs: Podle přípony
+srename.scope_folder:
+  en: Per folder
+  zh-TW: 依資料夾
+  zh-CN: 按文件夹
+  de: Pro Ordner
+  es: Por carpeta
+  pt-BR: Por pasta
+  ja: フォルダーごと
+  ru: По папке
+  fr: Par dossier
+  ko: 폴더별
+  th: ตามโฟลเดอร์
+  vi: Theo thư mục
+  it: Per cartella
+  pl: Według folderu
+  uk: За папкою
+  sk: Podľa priečinka
+  cs: Podle složky
+srename.conflict:
+  en: On conflict
+  zh-TW: 名稱衝突時
+  zh-CN: 名称冲突时
+  de: Bei Konflikt
+  es: Si hay conflicto
+  pt-BR: Em conflito
+  ja: 競合時
+  ru: При конфликте
+  fr: En cas de conflit
+  ko: 충돌 시
+  th: เมื่อชื่อซ้ำ
+  vi: Khi trùng tên
+  it: In caso di conflitto
+  pl: Przy konflikcie
+  uk: У разі конфлікту
+  sk: Pri konflikte
+  cs: Při konfliktu
+srename.conflict_skip:
+  en: Skip
+  zh-TW: 略過
+  zh-CN: 跳过
+  de: Überspringen
+  es: Omitir
+  pt-BR: Ignorar
+  ja: スキップ
+  ru: Пропустить
+  fr: Ignorer
+  ko: 건너뛰기
+  th: ข้าม
+  vi: Bỏ qua
+  it: Salta
+  pl: Pomiń
+  uk: Пропустити
+  sk: Preskočiť
+  cs: Přeskočit
+srename.conflict_number:
+  en: Number
+  zh-TW: 自動編號
+  zh-CN: 自动编号
+  de: Nummerieren
+  es: Numerar
+  pt-BR: Numerar
+  ja: 連番を付ける
+  ru: Нумеровать
+  fr: Numéroter
+  ko: 번호 붙이기
+  th: ใส่เลข
+  vi: Đánh số
+  it: Numera
+  pl: Numeruj
+  uk: Нумерувати
+  sk: Číslovať
+  cs: Číslovat
+srename.conflict_block:
+  en: Block
+  zh-TW: 封鎖
+  zh-CN: 阻止
+  de: Blockieren
+  es: Bloquear
+  pt-BR: Bloquear
+  ja: ブロック
+  ru: Заблокировать
+  fr: Bloquer
+  ko: 차단
+  th: บล็อก
+  vi: Chặn
+  it: Blocca
+  pl: Zablokuj
+  uk: Заблокувати
+  sk: Zablokovať
+  cs: Zablokovat
+srename.status_unchanged:
+  en: unchanged
+  zh-TW: 未變更
+  zh-CN: 未更改
+  de: unverändert
+  es: sin cambios
+  pt-BR: inalterado
+  ja: 変更なし
+  ru: без изменений
+  fr: inchangé
+  ko: 변경 없음
+  th: ไม่เปลี่ยนแปลง
+  vi: không đổi
+  it: invariato
+  pl: niezmienione
+  uk: без змін
+  sk: nezmenené
+  cs: nezměněné
+srename.status_excluded:
+  en: excluded
+  zh-TW: 已排除
+  zh-CN: 已排除
+  de: ausgeschlossen
+  es: excluido
+  pt-BR: excluído
+  ja: 除外
+  ru: исключено
+  fr: exclu
+  ko: 제외됨
+  th: ยกเว้น
+  vi: bị loại
+  it: escluso
+  pl: wykluczone
+  uk: виключено
+  sk: vylúčené
+  cs: vyloučené
+srename.status_skipped:
+  en: skipped
+  zh-TW: 已略過
+  zh-CN: 已跳过
+  de: übersprungen
+  es: omitido
+  pt-BR: ignorado
+  ja: スキップ
+  ru: пропущено
+  fr: ignoré
+  ko: 건너뜀
+  th: ข้ามแล้ว
+  vi: đã bỏ qua
+  it: saltato
+  pl: pominięte
+  uk: пропущено
+  sk: preskočené
+  cs: přeskočené
+srename.status_conflict:
+  en: conflict
+  zh-TW: 衝突
+  zh-CN: 冲突
+  de: Konflikt
+  es: conflicto
+  pt-BR: conflito
+  ja: 競合
+  ru: конфликт
+  fr: conflit
+  ko: 충돌
+  th: ชนกัน
+  vi: xung đột
+  it: conflitto
+  pl: konflikt
+  uk: конфлікт
+  sk: konflikt
+  cs: konflikt
+srename.no_rows:
+  en: Nothing to show
+  zh-TW: 沒有可顯示的項目
+  zh-CN: 没有可显示的项目
+  de: Nichts anzuzeigen
+  es: Nada que mostrar
+  pt-BR: Nada a mostrar
+  ja: 表示する項目はありません
+  ru: Нечего показать
+  fr: Rien à afficher
+  ko: 표시할 항목 없음
+  th: ไม่มีรายการให้แสดง
+  vi: Không có gì để hiển thị
+  it: Niente da mostrare
+  pl: Nic do pokazania
+  uk: Нічого показати
+  sk: Nič na zobrazenie
+  cs: Nic k zobrazení
+srename.will_rename:
+  en: "%{count} item(s) will be renamed"
+  zh-TW: "%{count} 個項目將被重新命名"
+  zh-CN: "%{count} 个项目将被重命名"
+  de: "%{count} Element(e) werden umbenannt"
+  es: "Se cambiará el nombre de %{count} elemento(s)"
+  pt-BR: "%{count} item(ns) serão renomeados"
+  ja: "%{count} 件の名前を変更します"
+  ru: "Будет переименовано: %{count}"
+  fr: "%{count} élément(s) seront renommés"
+  ko: "%{count}개 항목의 이름이 바뀝니다"
+  th: "จะเปลี่ยนชื่อ %{count} รายการ"
+  vi: "Sẽ đổi tên %{count} mục"
+  it: "Verranno rinominati %{count} elemento/i"
+  pl: "Zmienionych zostanie %{count} element(ów)"
+  uk: "Буде перейменовано: %{count}"
+  sk: "Premenuje sa %{count} položiek"
+  cs: "Přejmenuje se %{count} položek"
+srename.blocked:
+  en: Fix the invalid or conflicting names to apply
+  zh-TW: 請先修正無效或衝突的名稱
+  zh-CN: 请先修正无效或冲突的名称
+  de: Ungültige oder kollidierende Namen zuerst beheben
+  es: Corrige los nombres no válidos o en conflicto
+  pt-BR: Corrija os nomes inválidos ou em conflito
+  ja: 無効または競合する名前を修正してください
+  ru: Исправьте недопустимые или конфликтующие имена
+  fr: Corrigez les noms invalides ou en conflit
+  ko: 잘못되었거나 충돌하는 이름을 수정하세요
+  th: แก้ไขชื่อที่ไม่ถูกต้องหรือซ้ำกันก่อน
+  vi: Sửa tên không hợp lệ hoặc bị trùng để áp dụng
+  it: Corre i nomi non validi o in conflitto
+  pl: Popraw nieprawidłowe lub kolidujące nazwy
+  uk: Виправте недійсні або конфліктні імена
+  sk: Opravte neplatné alebo kolidujúce názvy
+  cs: Opravte neplatná nebo kolidující jména
+srename.apply:
+  en: Apply
+  zh-TW: 套用
+  zh-CN: 应用
+  de: Anwenden
+  es: Aplicar
+  pt-BR: Aplicar
+  ja: 適用
+  ru: Применить
+  fr: Appliquer
+  ko: 적용
+  th: ใช้งาน
+  vi: Áp dụng
+  it: Applica
+  pl: Zastosuj
+  uk: Застосувати
+  sk: Použiť
+  cs: Použít
+srename.presets:
+  en: Presets
+  zh-TW: 預設
+  zh-CN: 预设
+  de: Vorlagen
+  es: Ajustes
+  pt-BR: Predefinições
+  ja: プリセット
+  ru: Пресеты
+  fr: Préréglages
+  ko: 사전 설정
+  th: ค่าที่ตั้งไว้
+  vi: Mẫu sẵn
+  it: Preimpostazioni
+  pl: Ustawienia wstępne
+  uk: Пресети
+  sk: Predvoľby
+  cs: Předvolby
+srename.save_preset:
+  en: Save
+  zh-TW: 儲存
+  zh-CN: 保存
+  de: Speichern
+  es: Guardar
+  pt-BR: Salvar
+  ja: 保存
+  ru: Сохранить
+  fr: Enregistrer
+  ko: 저장
+  th: บันทึก
+  vi: Lưu
+  it: Salva
+  pl: Zapisz
+  uk: Зберегти
+  sk: Uložiť
+  cs: Uložit
+srename.preset_name:
+  en: Preset name
+  zh-TW: 預設名稱
+  zh-CN: 预设名称
+  de: Vorlagenname
+  es: Nombre del ajuste
+  pt-BR: Nome da predefinição
+  ja: プリセット名
+  ru: Имя пресета
+  fr: Nom du préréglage
+  ko: 사전 설정 이름
+  th: ชื่อค่าที่ตั้งไว้
+  vi: Tên mẫu
+  it: Nome preimpostazione
+  pl: Nazwa ustawienia
+  uk: Назва пресету
+  sk: Názov predvoľby
+  cs: Název předvolby
+srename.delete_preset:
+  en: Delete preset
+  zh-TW: 刪除預設
+  zh-CN: 删除预设
+  de: Vorlage löschen
+  es: Eliminar ajuste
+  pt-BR: Excluir predefinição
+  ja: プリセットを削除
+  ru: Удалить пресет
+  fr: Supprimer le préréglage
+  ko: 사전 설정 삭제
+  th: ลบค่าที่ตั้งไว้
+  vi: Xóa mẫu
+  it: Elimina preimpostazione
+  pl: Usuń ustawienie
+  uk: Видалити пресет
+  sk: Odstrániť predvoľbu
+  cs: Odstranit předvolbu
+srename.number_style:
+  en: Number style
+  zh-TW: 編號樣式
+  zh-CN: 编号样式
+  de: Nummernstil
+  es: Estilo de número
+  pt-BR: Estilo do número
+  ja: 番号のスタイル
+  ru: Стиль номера
+  fr: Style de numéro
+  ko: 번호 스타일
+  th: รูปแบบตัวเลข
+  vi: Kiểu số
+  it: Stile numero
+  pl: Styl numeru
+  uk: Стиль номера
+  sk: Štýl čísla
+  cs: Styl čísla
+srename.preset.spaces:
+  en: Spaces to underscores
+  zh-TW: 空格改為底線
+  zh-CN: 空格改为下划线
+  de: Leerzeichen zu Unterstrichen
+  es: Espacios a guiones bajos
+  pt-BR: Espaços para sublinhados
+  ja: 空白をアンダースコアに
+  ru: Пробелы в подчёркивания
+  fr: Espaces en tirets bas
+  ko: 공백을 밑줄로
+  th: ช่องว่างเป็นขีดล่าง
+  vi: Dấu cách thành gạch dưới
+  it: Spazi in trattini bassi
+  pl: Spacje na podkreślenia
+  uk: Пробіли на підкреслення
+  sk: Medzery na podčiarkovníky
+  cs: Mezery na podtržítka
+srename.preset.numbered:
+  en: Name with number
+  zh-TW: 名稱加編號
+  zh-CN: 名称加编号
+  de: Name mit Nummer
+  es: Nombre con número
+  pt-BR: Nome com número
+  ja: 名前に番号
+  ru: Имя с номером
+  fr: Nom avec numéro
+  ko: 이름에 번호
+  th: ชื่อพร้อมเลข
+  vi: Tên kèm số
+  it: Nome con numero
+  pl: Nazwa z numerem
+  uk: Ім'я з номером
+  sk: Názov s číslom
+  cs: Název s číslem
+srename.preset.title:
+  en: Title Case
+  zh-TW: 字首大寫
+  zh-CN: 首字母大写
+  de: Großschreibung
+  es: Mayúsculas de título
+  pt-BR: Caixa de título
+  ja: タイトルケース
+  ru: Заголовочные буквы
+  fr: Casse de titre
+  ko: 제목 대소문자
+  th: ตัวพิมพ์หัวเรื่อง
+  vi: Viết hoa đầu từ
+  it: Maiuscole iniziali
+  pl: Wielka litera
+  uk: Великі літери
+  sk: Veľké písmená
+  cs: Velká písmena
+srename.preset.file_number:
+  en: Number first
+  zh-TW: 編號在前
+  zh-CN: 编号在前
+  de: Nummer zuerst
+  es: Número primero
+  pt-BR: Número primeiro
+  ja: 番号を先頭に
+  ru: Номер впереди
+  fr: Numéro devant
+  ko: 번호 먼저
+  th: เลขขึ้นก่อน
+  vi: Số đứng trước
+  it: Numero davanti
+  pl: Numer z przodu
+  uk: Номер спереду
+  sk: Číslo na začiatok
+  cs: Číslo dopředu
+srename.preset.timestamp:
+  en: Timestamp name
+  zh-TW: 時間戳記名稱
+  zh-CN: 时间戳名称
+  de: Zeitstempel-Name
+  es: Nombre con marca de tiempo
+  pt-BR: Nome com carimbo de data
+  ja: タイムスタンプ名
+  ru: Имя с отметкой времени
+  fr: Nom horodaté
+  ko: 타임스탬프 이름
+  th: ชื่อพร้อมเวลาประทับ
+  vi: Tên kèm dấu thời gian
+  it: Nome con timestamp
+  pl: Nazwa ze znacznikiem czasu
+  uk: Ім'я з міткою часу
+  sk: Názov s časovou značkou
+  cs: Název s časovým razítkem
+srename.preset.lower:
+  en: Lowercase
+  zh-TW: 小寫
+  zh-CN: 小写
+  de: Kleinbuchstaben
+  es: Minúsculas
+  pt-BR: Minúsculas
+  ja: 小文字
+  ru: Нижний регистр
+  fr: Minuscules
+  ko: 소문자
+  th: ตัวพิมพ์เล็ก
+  vi: Chữ thường
+  it: Minuscolo
+  pl: Małe litery
+  uk: Нижній регістр
+  sk: Malé písmená
+  cs: Malá písmena
+srename.mode_insert:
+  en: Insert
+  zh-TW: 插入
+  zh-CN: 插入
+  de: Einfügen
+  es: Insertar
+  pt-BR: Inserir
+  ja: 挿入
+  ru: Вставить
+  fr: Insérer
+  ko: 삽입
+  th: แทรก
+  vi: Chèn
+  it: Inserisci
+  pl: Wstaw
+  uk: Вставити
+  sk: Vložiť
+  cs: Vložit
+srename.mode_regex:
+  en: Regex
+  zh-TW: 正規表達式
+  zh-CN: 正则表达式
+  de: Regex
+  es: Regex
+  pt-BR: Regex
+  ja: 正規表現
+  ru: Регулярное выражение
+  fr: Regex
+  ko: 정규식
+  th: Regex
+  vi: Regex
+  it: Regex
+  pl: Regex
+  uk: Регулярний вираз
+  sk: Regex
+  cs: Regex
+srename.keywords:
+  en: "Keywords (e.g. 镇 乡)"
+  zh-TW: "關鍵字（如：鎮 鄉）"
+  zh-CN: "关键字（如：镇 乡）"
+  de: "Schlüsselwörter (z. B. 镇 乡)"
+  es: "Palabras clave (p. ej. 镇 乡)"
+  pt-BR: "Palavras-chave (ex.: 镇 乡)"
+  ja: "キーワード（例: 镇 乡）"
+  ru: "Ключевые слова (напр. 镇 乡)"
+  fr: "Mots-clés (ex. 镇 乡)"
+  ko: "키워드 (예: 镇 乡)"
+  th: "คีย์เวิร์ด (เช่น 镇 乡)"
+  vi: "Từ khóa (vd: 镇 乡)"
+  it: "Parole chiave (es. 镇 乡)"
+  pl: "Słowa kluczowe (np. 镇 乡)"
+  uk: "Ключові слова (напр. 镇 乡)"
+  sk: "Kľúčové slová (napr. 镇 乡)"
+  cs: "Klíčová slova (např. 镇 乡)"
+srename.insert_text:
+  en: Text to insert
+  zh-TW: 要插入的文字
+  zh-CN: 要插入的文字
+  de: Einzufügender Text
+  es: Texto a insertar
+  pt-BR: Texto a inserir
+  ja: 挿入する文字
+  ru: Вставляемый текст
+  fr: Texte à insérer
+  ko: 삽입할 텍스트
+  th: ข้อความที่จะแทรก
+  vi: Văn bản chèn
+  it: Testo da inserire
+  pl: Wstawiany tekst
+  uk: Текст для вставки
+  sk: Vkladaný text
+  cs: Vkládaný text
+srename.insert_after:
+  en: After keyword
+  zh-TW: 關鍵字之後
+  zh-CN: 关键字之后
+  de: Nach Schlüsselwort
+  es: Después de la palabra clave
+  pt-BR: Após a palavra-chave
+  ja: キーワードの後
+  ru: После ключевого слова
+  fr: Après le mot-clé
+  ko: 키워드 뒤
+  th: หลังคีย์เวิร์ด
+  vi: Sau từ khóa
+  it: Dopo la parola chiave
+  pl: Po słowie kluczowym
+  uk: Після ключового слова
+  sk: Za kľúčovým slovom
+  cs: Za klíčovým slovem
+srename.insert_before:
+  en: Before keyword
+  zh-TW: 關鍵字之前
+  zh-CN: 关键字之前
+  de: Vor Schlüsselwort
+  es: Antes de la palabra clave
+  pt-BR: Antes da palavra-chave
+  ja: キーワードの前
+  ru: Перед ключевым словом
+  fr: Avant le mot-clé
+  ko: 키워드 앞
+  th: ก่อนคีย์เวิร์ด
+  vi: Trước từ khóa
+  it: Prima della parola chiave
+  pl: Przed słowem kluczowym
+  uk: Перед ключовим словом
+  sk: Pred kľúčovým slovom
+  cs: Před klíčovým slovem
+srename.first_only:
+  en: Only first match
+  zh-TW: 只取代第一個符合項
+  zh-CN: 只替换第一个匹配
+  de: Nur ersten Treffer
+  es: Solo la primera coincidencia
+  pt-BR: Apenas a primeira ocorrência
+  ja: 最初の一致のみ
+  ru: Только первое совпадение
+  fr: Première correspondance seulement
+  ko: 첫 번째 항목만
+  th: เฉพาะรายการแรกที่ตรงกัน
+  vi: Chỉ mục khớp đầu tiên
+  it: Solo la prima corrispondenza
+  pl: Tylko pierwsze dopasowanie
+  uk: Лише перший збіг
+  sk: Iba prvý výskyt
+  cs: Pouze první výskyt
+srename.pattern:
+  en: Pattern
+  zh-TW: 樣式
+  zh-CN: 模式
+  de: Muster
+  es: Patrón
+  pt-BR: Padrão
+  ja: パターン
+  ru: Шаблон
+  fr: Motif
+  ko: 패턴
+  th: รูปแบบ
+  vi: Mẫu
+  it: Espressione
+  pl: Wzorzec
+  uk: Шаблон
+  sk: Vzor
+  cs: Vzor
+srename.replacement:
+  en: Replacement
+  zh-TW: 取代文字
+  zh-CN: 替换内容
+  de: Ersetzung
+  es: Reemplazo
+  pt-BR: Substituição
+  ja: 置換文字
+  ru: Замена
+  fr: Remplacement
+  ko: 바꿀 내용
+  th: ข้อความแทนที่
+  vi: Thay thế
+  it: Sostituzione
+  pl: Zamiennik
+  uk: Заміна
+  sk: Náhrada
+  cs: Náhrada
+srename.regex_hint:
+  en: "Use $1 or ${name} for capture groups"
+  zh-TW: "使用 $1 或 ${name} 表示擷取群組"
+  zh-CN: "使用 $1 或 ${name} 表示捕获组"
+  de: "$1 oder ${name} für Gruppen"
+  es: "Use $1 o ${name} para grupos"
+  pt-BR: "Use $1 ou ${name} para grupos"
+  ja: "キャプチャは $1 または ${name}"
+  ru: "Группы: $1 или ${name}"
+  fr: "Groupes : $1 ou ${name}"
+  ko: "캡처 그룹은 $1 또는 ${name}"
+  th: "ใช้ $1 หรือ ${name} สำหรับกลุ่มที่จับ"
+  vi: "Dùng $1 hoặc ${name} cho nhóm bắt"
+  it: "Usa $1 o ${name} per i gruppi"
+  pl: "Grupy: $1 lub ${name}"
+  uk: "Групи: $1 або ${name}"
+  sk: "Skupiny: $1 alebo ${name}"
+  cs: "Skupiny: $1 nebo ${name}"
+srename.invalid_regex:
+  en: "Invalid regular expression: %{error}"
+  zh-TW: "無效的正規表達式：%{error}"
+  zh-CN: "无效的正则表达式：%{error}"
+  de: "Ungültiger regulärer Ausdruck: %{error}"
+  es: "Expresión regular no válida: %{error}"
+  pt-BR: "Expressão regular inválida: %{error}"
+  ja: "無効な正規表現: %{error}"
+  ru: "Недопустимое регулярное выражение: %{error}"
+  fr: "Expression régulière invalide : %{error}"
+  ko: "잘못된 정규식: %{error}"
+  th: "นิพจน์ทั่วไปไม่ถูกต้อง: %{error}"
+  vi: "Biểu thức chính quy không hợp lệ: %{error}"
+  it: "Espressione regolare non valida: %{error}"
+  pl: "Nieprawidłowe wyrażenie regularne: %{error}"
+  uk: "Неприпустимий регулярний вираз: %{error}"
+  sk: "Neplatný regulárny výraz: %{error}"
+  cs: "Neplatný regulární výraz: %{error}"

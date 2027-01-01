@@ -19,6 +19,7 @@ use super::side::RunBy;
 use super::{MenuCommand, open_with_list};
 use crate::explorer::ops::{
     CutFiles, DeleteFiles, DeletePermanently, NewFolder, PasteFiles, PasteShortcut, RenameFile,
+    SrenameFiles,
 };
 use crate::explorer::preview::PreviewPane;
 use crate::explorer::{
@@ -188,6 +189,7 @@ impl Explorer {
             },
             C::PasteShortcut => self.paste_shortcut(&PasteShortcut, window, cx),
             C::Rename => self.rename_file(&RenameFile, window, cx),
+            C::Srename => self.srename_files(&SrenameFiles, window, cx),
             C::Delete => self.delete_files(&DeleteFiles, window, cx),
             C::DeleteForever => self.delete_permanently(&DeletePermanently, window, cx),
             C::NewFolder => self.new_folder(&NewFolder, window, cx),

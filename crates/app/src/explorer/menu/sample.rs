@@ -671,7 +671,12 @@ fn closing_rows(rows: &mut Vec<MenuEntry>, rename: bool) {
 /// One file's menu (`search`: a search result's), every row it can have.
 fn file(search: bool) -> Vec<MenuEntry> {
     use MenuCommand as C;
-    let mut rows = vec![open_row(), row(C::OpenAsFolder), MenuEntry::Separator];
+    let mut rows = vec![
+        open_row(),
+        row(C::OpenAsFolder),
+        row(C::Srename),
+        MenuEntry::Separator,
+    ];
     rows.extend(extract_rows());
     rows.extend([
         MenuEntry::Separator,
@@ -709,6 +714,7 @@ fn folder() -> Vec<MenuEntry> {
     let mut rows = vec![
         open_row(),
         row(C::OpenInNewTab),
+        row(C::Srename),
         MenuEntry::Separator,
         row(C::NewFolderIn),
         submenu("new", t!("menu.new"), Some(Icon::Plus), "new"),
@@ -737,6 +743,7 @@ fn several() -> Vec<MenuEntry> {
     let mut rows = vec![
         open_row(),
         row(C::OpenInNewTab),
+        row(C::Srename),
         MenuEntry::Separator,
         item(
             lab("extract_each", t!("menu.extract_each")),

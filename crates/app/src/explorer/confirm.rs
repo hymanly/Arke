@@ -353,6 +353,8 @@ pub(crate) struct ConfirmDialog {
     pub(super) conflicts: super::conflict_dialog::Asks,
     /// Deletes waiting to ask about items that don't fit the Recycle Bin.
     bin_asks: VecDeque<Box<bin_ask::Ask>>,
+    /// The advanced rename dialog is open: it owns the keyboard as the others do.
+    srename_open: bool,
 }
 
 impl ConfirmDialog {
@@ -362,12 +364,20 @@ impl ConfirmDialog {
             closing: None,
             conflicts: super::conflict_dialog::Asks::new(),
             bin_asks: VecDeque::new(),
+            srename_open: false,
         }
     }
 
-    /// A dialog is open (not one fading out): a confirmation or the name conflict dialog.
+    /// A dialog is open (not one fading out): a confirmation, the name conflict dialog, or the
+    /// advanced rename dialog.
     pub(super) const fn is_open(&self) -> bool {
-        self.open.is_some() || self.conflicts.is_open()
+        self.open.is_some() || self.conflicts.is_open() || self.srename_open
+    }
+
+    /// The advanced rename dialog opened or closed: while it is open the pane's commands and
+    /// typing step aside, as they do for the other dialogs.
+    pub(super) fn set_srename_open(&mut self, open: bool) {
+        self.srename_open = open;
     }
 }
 
@@ -924,7 +934,8 @@ impl Explorer {
         self.poll_conflict_ask(window, cx);
         let confirm = self.render_confirm(window, cx);
         let conflicts = self.render_conflicts(window, cx);
-        confirm.into_iter().chain(conflicts).collect()
+        let srename = self.render_srename(window, cx);
+        confirm.into_iter().chain(conflicts).chain(srename).collect()
     }
 
     pub(super) fn render_confirm(

@@ -732,6 +732,8 @@ pub const LH_TIGHT: f32 = 1.35;
 text_width!(dialog_w, 420.);
 // A dialog with a form or a list (signing in to a server, the workspaces, removing Arke).
 text_width!(dialog_w_wide, 520.);
+// A wide form with a side column (advanced rename: presets on the left, rules on the right).
+text_width!(dialog_w_wider, 680.);
 
 /// The room around a dialog's content; its button bar's space above ([`s_8`]) and the dialog's
 /// gap add up to it.

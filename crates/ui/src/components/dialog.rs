@@ -99,6 +99,8 @@ pub enum DialogWidth {
     Message,
     /// [`theme::dialog_w_wide`]: a dialog with a form or a list.
     Form,
+    /// [`theme::dialog_w_wider`]: a wide form with a side column.
+    Wider,
 }
 
 /// What a press on the veil runs (cancelling the dialog).
@@ -291,6 +293,7 @@ impl RenderOnce for Dialog {
             .w(match width {
                 DialogWidth::Message => theme::dialog_w(),
                 DialogWidth::Form => theme::dialog_w_wide(),
+                DialogWidth::Wider => theme::dialog_w_wider(),
             })
             .max_w_full()
             .p(theme::dialog_pad())

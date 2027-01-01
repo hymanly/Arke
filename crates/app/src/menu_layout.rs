@@ -119,7 +119,7 @@ pub(crate) fn item_of(hidden: &str) -> Option<&str> {
 /// they fit, in groups as there. It draws none of the others just as built; what a layout lacks is
 /// added by it. Only lines every menu with the rows around them has are in it: the one below the
 /// cloud's rows comes with them (`part_cloud_items`).
-pub(crate) const DEFAULT: [&str; 58] = [
+pub(crate) const DEFAULT: [&str; 59] = [
     "icon:cut",
     "icon:copy",
     "icon:rename",
@@ -127,6 +127,7 @@ pub(crate) const DEFAULT: [&str; 58] = [
     "open",
     "open_as_folder",
     "new_tab",
+    "srename",
     LINE,
     "new_folder",
     "new",
@@ -1466,7 +1467,7 @@ mod tests {
         let layout = of_menu(BACKGROUND.iter().map(slot), &texts(&["A"]));
         assert_eq!(
             written(&layout),
-            "icon:cut icon:copy icon:rename icon:delete open open_as_folder new_tab \
+            "icon:cut icon:copy icon:rename icon:delete open open_as_folder new_tab srename \
              - new_folder new paste paste_shortcut undo search_folder - view \
              - extract - set_background - import_settings - archive move_new_folder - panes \
              - new_window open_split paste_into target open_with pin move_place move_group \

@@ -105,6 +105,7 @@ pub(crate) mod similar;
 pub(crate) mod sizes;
 mod sort_filter;
 mod sort_flyout;
+mod srename_dialog;
 pub(crate) use sort_flyout::{
     ChoiceRow, FLYOUT_W, FlyoutChoice, Looks, SORT_BUTTON, Track, around_rows, column_track,
     columns_width, direction_track, flyout_step, panel_width, sort_control, sort_dialog,
@@ -357,6 +358,7 @@ pub(crate) fn bind_keys(cx: &mut App) {
     scope::bind_keys(cx);
     ops::bind_keys(cx);
     confirm::bind_keys(cx);
+    srename_dialog::bind_keys(cx);
     tagging::bind_keys(cx);
     conflict_dialog::bind_keys(cx);
     menu::bind_keys(cx);
@@ -1195,6 +1197,8 @@ pub(crate) struct Explorer {
     /// Parent window (HWND) for file operation dialogs.
     owner: Option<WindowRef>,
     pub(crate) renaming: Option<ops::Renaming>,
+    /// The advanced rename dialog, when it is open (`srename_dialog.rs`).
+    pub(crate) srename: Option<srename_dialog::SrenameDialog>,
     /// A rename sent and not finished yet, and whether the item was opened meanwhile
     /// (`ops/rename.rs`).
     rename_in_flight: Option<ops::RenameInFlight>,
@@ -1657,6 +1661,7 @@ impl Explorer {
             media,
             owner: Self::owner_from(window),
             renaming: None,
+            srename: None,
             rename_in_flight: None,
             context_menu: menu::Menus::default(),
             archives: menu::Archives::new(),

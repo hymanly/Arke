@@ -1401,6 +1401,8 @@ pub(crate) struct Settings {
     pub(crate) menu_pinned: Vec<String>,
     /// The user's own commands (`custom_commands.rs`), in the order the menus have them.
     pub(crate) commands: Vec<crate::custom_commands::CustomCommand>,
+    /// Advanced rename presets the user saved (`explorer/ops/srename.rs`).
+    pub(crate) srename_presets: Vec<crate::explorer::ops::srename::Preset>,
     /// Where each pinned command comes from, learned from the menus seen
     /// (`shell::MenuHandler::owner`): an extension's class id, `verb:<verb>` for a
     /// registry command, `command:{CLSID}` for a packaged app's, `-` for none of those (left to
@@ -1639,6 +1641,7 @@ impl Default for Settings {
             menu_layout: Vec::new(),
             menu_pinned: Vec::new(),
             commands: Vec::new(),
+            srename_presets: Vec::new(),
             menu_pin_owners: std::collections::BTreeMap::new(),
             menu_pin_verbs: std::collections::BTreeMap::new(),
             menu_pin_types: std::collections::BTreeMap::new(),

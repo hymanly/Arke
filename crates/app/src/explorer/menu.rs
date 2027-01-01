@@ -197,6 +197,8 @@ pub(crate) enum MenuCommand {
     /// The empty space's, while there are files to paste: a shortcut to each instead.
     PasteShortcut,
     Rename,
+    /// The advanced rename dialog, with rules and a live preview (Shift+F2).
+    Srename,
     Delete,
     /// Delete's key with Shift: no Recycle Bin, after asking (Shift+Delete).
     DeleteForever,

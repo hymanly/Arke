@@ -1863,6 +1863,24 @@ menu.rename:
   uk: Перейменувати
   sk: Premenovať
   cs: Přejmenovat
+menu.srename:
+  en: Advanced rename
+  zh-TW: 進階重新命名
+  zh-CN: 高级重命名
+  de: Erweitertes Umbenennen
+  es: Cambio de nombre avanzado
+  pt-BR: Renomeação avançada
+  ja: 高度な名前の変更
+  ru: Расширенное переименование
+  fr: Renommage avancé
+  ko: 고급 이름 바꾸기
+  th: เปลี่ยนชื่อขั้นสูง
+  vi: Đổi tên nâng cao
+  it: Rinomina avanzata
+  pl: Zaawansowana zmiana nazwy
+  uk: Розширене перейменування
+  sk: Rozšírené premenovanie
+  cs: Rozšířené přejmenování
 menu.delete:
   en: Delete
   zh-TW: 刪除
